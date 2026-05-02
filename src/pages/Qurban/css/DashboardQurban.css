@@ -1,0 +1,123 @@
+:root {
+  --primary-green: #1b4d3e; /* Hijau Tua Qurban */
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  background-color: #f8f9fa;
+  color: #2d3436;
+}
+
+/* Membuat judul lebih tegas dan modern */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.fw-bold {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.02em; /* Sedikit lebih rapat agar terlihat modern */
+}
+
+/* Mempercantik tampilan input agar font-nya pas */
+.form-control {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+}
+
+/* Styling tombol agar teksnya menonjol */
+.btn {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Menghilangkan border default accordion yang sering mengganggu radius */
+.accordion-item {
+  border: none !important;
+}
+
+.accordion-button {
+  border-radius: 15px !important; /* Memastikan header tetap melengkung */
+}
+
+/* Menghilangkan efek biru saat diklik agar lebih bersih */
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: rgba(0, 0, 0, 0.125);
+}
+
+/* Memastikan shadow mengikuti radius */
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: transparent;
+}
+
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 0.9rem !important; /* Ukuran font lebih kecil di HP */
+    max-width: 180px; /* Batasi lebar maksimal di HP */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Buat class khusus untuk Card yang bisa diklik */
+.card-clickable {
+  cursor: pointer;
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+}
+
+.card-clickable:hover {
+  transform: scale(1.02); /* Skala kecil (2%) agar tetap elegan */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important; /* Tambahkan bayangan sedikit */
+}
+
+.card-clickable:active {
+  transform: scale(0.98); /* Efek membal saat ditekan */
+}
+
+/* Warna Default (Tidak Active) */
+.custom-nav .nav-link {
+  color: #6c757d !important; /* Warna abu-abu disable */
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Warna Saat Hover (Opsional) */
+.custom-nav .nav-link:hover {
+  color: #1b4d3e !important;
+  opacity: 0.8;
+}
+
+/* Warna Saat Active (Hijau) */
+.custom-nav .nav-link.active {
+  color: #1b4d3e !important; /* Hijau gelap khas Qurban */
+  font-weight: bold;
+}
+
+/* Warna Garis Underline Saat Active */
+.custom-nav .nav-link.active::after {
+  background-color: #1b4d3e !important;
+}
+
+/* Jika menggunakan variant="underline", timpa border-bottom-nya */
+.nav-underline .nav-link.active {
+  border-bottom-color: #1b4d3e !important;
+}
+
+/* Pastikan Dropdown Menu tidak melebihi atau kurang dari lebar tombol toggle */
+.custom-dropdown-menu {
+  width: 100% !important;
+  min-width: unset !important; /* Hapus min-width bawaan bootstrap */
+  border-radius: 12px !important;
+}
+
+/* Agar tombol toggle terlihat lebih gagah saat diklik */
+.dropdown-toggle::after {
+  margin-left: auto; /* Memaksa panah dropdown berada di pojok kanan */
+}

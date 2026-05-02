@@ -1,0 +1,161 @@
+:root {
+  --primary-green: #1b4d3e; /* Hijau Tua Qurban */
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  background-color: #f8f9fa;
+  color: #2d3436;
+}
+
+/* Membuat judul lebih tegas dan modern */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.fw-bold {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.02em; /* Sedikit lebih rapat agar terlihat modern */
+}
+
+/* Mempercantik tampilan input agar font-nya pas */
+.form-control {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+}
+
+/* Styling tombol agar teksnya menonjol */
+.btn {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+/* src/Login.css */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Gradien hijau khas Idul Adha */
+  background: linear-gradient(to right, #1b4d3e, #4b6a5a);
+  padding: 20px;
+}
+
+.login-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  max-width: 450px;
+  width: 100%;
+}
+
+.card-header-eid {
+  background-color: #f8f9fa;
+  border-bottom: none;
+  padding: 30px 20px 10px;
+  text-align: center;
+}
+
+.eid-logo {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.btn-eid {
+  background-color: #c5a059; /* Warna emas */
+  border: none;
+  padding: 12px;
+  font-weight: bold;
+  color: white;
+  transition: 0.3s;
+}
+
+.btn-eid:hover {
+  background-color: #a38445;
+  color: #fff;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* {modal css} */
+
+.modal-error-content {
+  border-radius: 20px;
+  border: none;
+  overflow: hidden;
+}
+
+.modal-error-header {
+  background-color: #fff1f0; /* Merah sangat muda */
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 10px;
+}
+
+.error-icon-circle {
+  width: 70px;
+  height: 70px;
+  background-color: #ff4d4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(255, 77, 79, 0.3);
+  /* Animasi getar sedikit saat muncul */
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.btn-close-error {
+  background-color: #1b4d3e; /* Kembali ke tema hijau */
+  border: none;
+  border-radius: 10px;
+  padding: 10px 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-close-error:hover {
+  background-color: #2d5a27;
+  transform: translateY(-2px);
+}
+
+/* Menghilangkan border default modal agar terlihat clean */
+.modal-content {
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Animasi sederhana saat modal muncul */
+.modal.fade .modal-dialog {
+  transform: scale(0.9);
+  transition: transform 0.2s ease-out;
+}
+
+.modal.show .modal-dialog {
+  transform: scale(1);
+}
