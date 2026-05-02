@@ -12,6 +12,7 @@ function App() {
       <Route path="/" element={<Navigate to="/login" />} />
       <Route path="/login" element={<LoginQurban />} />
 
+
       <Route
         path="/dashboard"
         element={
