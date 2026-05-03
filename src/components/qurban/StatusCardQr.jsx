@@ -27,12 +27,6 @@ const StatusCardQr = ({ user, encodedQrValue, hasFeedBack }) => {
               size={180}
               level={"H"}
               includeMargin={false}
-              imageSettings={{
-                src: "/logoTJ.png",
-                height: 24,
-                width: 24,
-                excavate: true,
-              }}
             />
           </div>
 

@@ -6,7 +6,6 @@ import { BASE_URL } from "../../config/BaseUrl.ts";
 import StatusModal from "../../components/qurban/StatusModal.jsx";
 import StatusCardQr from "../../components/qurban/StatusCardQr.jsx";
 import WelcomeCard from "../../components/qurban/WelcomeCard.jsx";
-import UserActivitySection from "../../components/qurban/UserActivitySection.jsx";
 
 const HomePageQurban = () => {
   const [user, setUser] = useState(null);
@@ -15,16 +14,9 @@ const HomePageQurban = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
   const [nikInput, setNikInput] = useState("");
-  const [dataTitip, setDataTitip] = useState([]);
   const [suggestion, setSuggestion] = useState(null); // Menyimpan {id, name}
   const [isLoading, setIsLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    pelayanan: "",
-    kebersihan: "",
-    saran: "",
-  });
   const [modalFedback, setModalFeedback] = useState(false);
-  const [loadingFeedback, setLoadingFeedback] = useState(false);
   const [hasFeedBack, setHasFeedBack] = useState(false);
   const [errorFeedback, setErrorFeedback] = useState(false);
 
@@ -85,7 +77,7 @@ const HomePageQurban = () => {
         delegateSession !== "undefined" &&
         delegateSession !== "null"
       ) {
-        setDataTitip(JSON.parse(delegateSession));
+        // setDataTitip(JSON.parse(delegateSession));
       }
     } catch (error) {
       console.error("Critical error:", error);
@@ -110,95 +102,6 @@ const HomePageQurban = () => {
       console.log("hasFeedBack", result);
     } catch (error) {
       console.error("Submit Error:", error);
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!suggestion) {
-      setErrorMessage("Mohon masukkan NIK yang valid terlebih dahulu.");
-      setShowError(true);
-      return;
-    }
-
-    // Cegah menitipkan ke diri sendiri
-    if (suggestion.id === user.id) {
-      setErrorMessage("Anda tidak bisa menitipkan QR kepada diri sendiri.");
-      setShowError(true);
-      return;
-    }
-
-    setIsLoading(true);
-
-    try {
-      const response = await fetch(`${BASE_URL}/api.php`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          action: "submit_delegation",
-          from_participant_id: user?.id,
-          to_participant_id: suggestion?.id,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (response.status === 200) {
-        // 1. Tampilkan Modal Sukses
-        // setShowSuccess(true);
-        // 4. Reset input pencarian
-        setNikInput("");
-        setSuggestion(null);
-        // 5. Refresh data
-        refreshUserData();
-      } else {
-        // Tangkap error dari logik API (Lokasi beda, Limit 10, atau Rantai Titipan)
-        setErrorMessage(result.message || "Gagal menyimpan delegasi");
-        setShowError(true);
-      }
-    } catch (error) {
-      console.error("Error submit delegation:", error);
-      setErrorMessage("Terjadi kesalahan koneksi ke server.");
-      setShowError(true);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const refreshUserData = async () => {
-    try {
-      const response = await fetch(`${BASE_URL}/api.php`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          action: "login",
-          nik: user?.nik,
-          password: user?.birth_date, // Pastikan key password sesuai dengan di handleLogin
-        }),
-      });
-
-      const result = await response.json();
-
-      if (response.status === 200) {
-        const updatedUser = result.user;
-        const updatedDelegates = result.delegate || [];
-
-        // 1. Update States
-        setUser(updatedUser);
-        setDataTitip(updatedDelegates);
-
-        // 2. Update LocalStorage agar data terbaru tersimpan
-        localStorage.setItem("userSession", JSON.stringify(updatedUser));
-        localStorage.setItem("delegate", JSON.stringify(updatedDelegates));
-        setShowSuccess(true);
-        console.log("Data refreshed from server.");
-      }
-    } catch (error) {
-      console.error("Gagal refresh data:", error);
     }
   };
 
@@ -227,7 +130,6 @@ const HomePageQurban = () => {
         const updatedDelegates = result.delegate || [];
 
         setUser(updatedUser);
-        setDataTitip(updatedDelegates);
 
         localStorage.setItem("userSession", JSON.stringify(updatedUser));
         localStorage.setItem("delegate", JSON.stringify(updatedDelegates));
@@ -261,50 +163,6 @@ const HomePageQurban = () => {
     );
   }
 
-  const handleSubmitFeedback = async (e) => {
-    e.preventDefault(); // Mencegah reload halaman
-    setLoadingFeedback(true);
-
-    // Ambil participant_id dari session/local storage (asumsi user sudah login)
-    const userData = JSON.parse(localStorage.getItem("userSession"));
-    const participantId = userData?.id || null;
-
-    console.log({
-      participant_id: participantId,
-      alur_pelayanan: formData.pelayanan,
-      kebersihan: formData.kebersihan,
-      saran: formData.saran,
-    });
-
-    try {
-      const response = await fetch(`${BASE_URL}/api.php`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          action: "submit_feedback",
-          participant_id: participantId,
-          alur_pelayanan: formData.pelayanan,
-          kebersihan: formData.kebersihan,
-          saran: formData.saran,
-        }),
-      });
-      const data = await response.json();
-      if (response.ok && data.status === "success") {
-        // Reset form
-        setFormData({ pelayanan: "", kebersihan: "", saran: "" });
-        setModalFeedback(true);
-      } else {
-        setErrorFeedback(true); // Set error message(true);
-      }
-    } catch (error) {
-      console.error("Submit Error:", error);
-      setErrorFeedback(true);
-    } finally {
-      setLoadingFeedback(false);
-    }
-  };
 
   return (
     <div
@@ -318,43 +176,28 @@ const HomePageQurban = () => {
       <Navbar
         variant="dark"
         className="px-3 py-3 shadow-sm"
-        style={{
-          background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)",
-          borderBottom: "3px solid #c5a059",
-        }}
-      >
+        style={{background: "linear-gradient(135deg, #c5a059 0%, #e2c07d 100%)", borderBottom: "3px solid #1b4d3e"}}>
         <Container fluid>
-          <Navbar.Brand
-            className="fw-bold text-truncate"
-            style={{ maxWidth: "70%" }}
-          >
-            Transjakarta Qurban 2026
+          <Navbar.Brand className="fw-bold text-truncate" style={{ maxWidth: "70%" }}>
+            AR-Rauf Qurban 2026
           </Navbar.Brand>
-          <Button
-            variant="outline-light"
-            size="sm"
-            onClick={handleLogout}
-            className="rounded-pill px-3"
-          >
+          <Button variant="outline-light" size="sm" onClick={handleLogout} className="rounded-pill px-3">
             Keluar
           </Button>
         </Container>
       </Navbar>
 
-      <Container className="mt-4">
+      <div>
         {/* Welcome Card */}
         <WelcomeCard userName={user?.name} />
         {/* Status Card QR*/}
-        <Card
-          className="border-0 shadow-sm mb-4 text-center"
-          style={{ borderRadius: "15px" }}
-        >
+        <Card className="border-0 shadow-sm mb-4 text-center" style={{ borderBottomLeftRadius: "50px", borderBottomRightRadius: "50px" }}>
           <Card.Body className="p-4">
             <div
               className="d-inline-block p-3 bg-white shadow-sm mb-3"
               style={{
                 borderRadius: "12px",
-                border: "2px solid #c5a059",
+                border: "2px solid #2d5a27",
                 maxWidth: "100%",
                 overflowWrap: "break-word",
                 wordBreak: "break-word",
@@ -368,22 +211,7 @@ const HomePageQurban = () => {
             </div>
           </Card.Body>
         </Card>
-        {/* User Activity Section Bottom */}
-        <UserActivitySection
-          user={user}
-          dataTitip={dataTitip}
-          nikInput={nikInput}
-          setNikInput={setNikInput}
-          isLoading={isLoading}
-          suggestion={suggestion}
-          handleSubmit={handleSubmit}
-          formData={formData}
-          setFormData={setFormData}
-          handleSubmitFeedback={handleSubmitFeedback}
-          loadingFeedback={loadingFeedback}
-          hasFeedBack={hasFeedBack}
-        />
-      </Container>
+      </div>
 
       {/* 1. Modal Sukses */}
       <StatusModal
@@ -404,7 +232,7 @@ const HomePageQurban = () => {
         >
           <p
             className="fw-bold mb-1 text-center"
-            style={{ color: "#1b4d3e", fontSize: "0.75rem" }}
+            style={{ color: "#2d5a27", fontSize: "0.75rem" }}
           >
             Pengambilan daging qurban sudah diserahkan kepada:
           </p>

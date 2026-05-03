@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  font-family: "PT Sans", sans-serif !important;
+  font-family: 'Rubik', sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,11 +27,11 @@ div,
 span,
 a,
 button {
-  font-family: "PT Sans", sans-serif !important;
+  font-family: 'Rubik', sans-serif !important;
 }
 
 .custom-h1 {
-  font-family: "PT Sans", sans-serif !important;
+  font-family: 'Rubik', sans-serif !important;
   font-weight: bold;
   font-size: 2.8rem;
 }

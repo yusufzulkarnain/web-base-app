@@ -84,14 +84,6 @@ const ModalDetailPenerima = ({ show, onHide, data, qrValue }) => {
                   {data.name} - {data.nik}
                 </span>
               </div>
-              <div className="mb-3">
-                <label className="small text-muted d-block">
-                  Tanggal Lahir
-                </label>
-                <span className="fw-bold text-dark fs-5">
-                  {data.birth_date}
-                </span>
-              </div>
 
               <div className="mb-3">
                 <label className="small text-muted d-block">
@@ -138,7 +130,7 @@ const ModalDetailPenerima = ({ show, onHide, data, qrValue }) => {
 
                 {/* Teks dalam div sendiri agar bisa center */}
                 <div className="text-center">
-                  Data ini diverifikasi melalui sistem E-Qurban Transjakarta.
+                  Data ini diverifikasi melalui sistem penerimaan Qurban
                 </div>
               </div>
             </div>

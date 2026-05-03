@@ -227,10 +227,7 @@ const TabelPenerimaQurban = () => {
       <Navbar
         variant="dark"
         className="px-4 py-3 justify-content-between shadow"
-        style={{
-          background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)",
-          borderBottom: "3px solid #c5a059",
-        }}
+        style={{background: "linear-gradient(135deg, #c5a059 0%, #e2c07d 100%)", borderBottom: "3px solid #1b4d3e",}}
       >
         <Navbar.Brand className="fw-bold">Dashboard Qurban 2026</Navbar.Brand>
         <div className="d-flex align-items-center">

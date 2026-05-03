@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+
+
 .App {
   text-align: center;
 }
@@ -43,7 +46,7 @@ html {
 }
 
 body {
-  font-family: "Arial", sans-serif;
+  font-family: 'Rubik', sans-serif;
 }
 
 /* Parallax Sections */

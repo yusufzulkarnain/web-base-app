@@ -11,6 +11,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import "./css/LoginQurban.css";
 import { BASE_URL } from "../../config/BaseUrl.ts";
+import mosque from '../../assets/img/mosque.png';
 
 const LoginQurban = () => {
   const [nik, setNik] = useState("");
@@ -93,19 +94,18 @@ const LoginQurban = () => {
       <Container className="d-flex justify-content-center">
         <Card className="login-card">
           <Card.Header className="card-header-eid">
-            <div className="eid-logo">🌙</div>
+            <img className="eid-logo" src={mosque} alt="Logo" />
             <h3 className="fw-bold" style={{ color: "#1b4d3e" }}>
               Selamat Datang
             </h3>
-            <p className="text-muted">Transjakarta E-Qurban 2026</p>
           </Card.Header>
 
           <Card.Body className="px-4 pb-4">
             <Form onSubmit={handleLogin}>
               <Form.Group className="mb-3" controlId="formBasicEmail">
-                <Form.Label>NIK</Form.Label>
+                <Form.Label>Nomor Urut Pengambilan</Form.Label>
                 <Form.Control
-                  placeholder="Contoh: 102345"
+                  placeholder="Masukkan Nomor Urut"
                   value={nik}
                   onChange={(e) => setNik(e.target.value)}
                   required
@@ -117,7 +117,7 @@ const LoginQurban = () => {
                 <InputGroup className="shadow-sm">
                   <Form.Control
                     type={showPassword ? "text" : "password"}
-                    placeholder="Contoh: YYYY-MM-DD"
+                    placeholder="Masukkan Kata Sandi"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required

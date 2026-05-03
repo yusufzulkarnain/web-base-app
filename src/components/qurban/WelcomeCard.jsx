@@ -4,13 +4,10 @@ import "../../pages/Qurban/css/DashboardQurban.css";
 
 const WelcomeCard = ({ userName }) => {
   return (
-    <Card
-      className="border-0 shadow-sm mb-4 animate__animated animate__fadeInDown"
-      style={{ borderRadius: "15px" }}
-    >
+    <Card className="border-0 animate__animated animate__fadeInDown">
       <Card.Body className="p-4">
-        <h5 className="fw-bold mb-1 text-center" style={{ color: "#1b4d3e" }}>
-          Ahlan wa Sahlan, {userName || "Penerima Qurban"}
+        <h5 className="fw-bold mb-1 text-center" style={{ color: "#c2a36d" }}>
+          Ahlan wa Sahlan
         </h5>
 
         <div className="text-center mt-3">
@@ -26,7 +23,7 @@ const WelcomeCard = ({ userName }) => {
           {/* Transliterasi */}
           <p
             className="fw-bold fst-italic mb-2"
-            style={{ fontSize: "0.85rem", color: "#c2a36d" }}
+            style={{ fontSize: "0.85rem", color: "#1b4d3e" }}
           >
             Allahumma baarik lahum fiima razaqtahum, waghfirlahum, warhamhum.
           </p>
