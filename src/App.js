@@ -5,6 +5,7 @@ import DashboardQurban from "./pages/Qurban/DashboardQurban"; // Perbaiki 'Dashb
 import HomePage from "./pages/Qurban/HomePageQurban";
 import TabelPenerimaQurban from "./pages/Qurban/TabelPenerimaQurban";
 import ScanQRPage from "./pages/Qurban/ScanQRPage";
+import FeedbackPage from './pages/Qurban/Feedbacks';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         }
       />
       <Route path="/penerima" element={<TabelPenerimaQurban />} />
+      <Route path="/feedback" element={<FeedbackPage />} />
 
       <Route
         path="/home"

@@ -14,6 +14,8 @@ const HeaderActionListParticipant = ({
   participantsCount,
   totalData,
   handleExportXls,
+  limit,
+  setLimit
 }) => {
   // Helper untuk reset page saat filter berubah
   const handleFilterChange = (setter, value) => {
@@ -134,9 +136,38 @@ const HeaderActionListParticipant = ({
         {/* Baris Kedua: Stats & Export */}
         <Row className="g-3 align-items-center mt-3">
           <Col xs={12} md={6}>
-            <div className="text-muted small ps-1">
-              Menampilkan <strong>{participantsCount}</strong> dari{" "}
-              <strong>{totalData}</strong> data peserta
+            <div className="d-flex align-items-center justify-content-start flex-nowrap gap-2 ps-1 w-100">
+              <div style={{ width: "fit-content" }}>
+              <Dropdown onSelect={(val) => setLimit(val)}>
+                  <Dropdown.Toggle
+                    variant="white"
+                    size="sm"
+                    className="d-flex justify-content-between align-items-center shadow-sm border py-1 px-2"
+                    style={{
+                      borderRadius: "8px",
+                      color: "#666",
+                      backgroundColor: "#f8f9fa",
+                      fontSize: "0.85rem",
+                      minWidth: "60px",
+                      border: "none"
+                    }}
+                  >
+                    <span className="fw-bold">{limit}</span>
+                  </Dropdown.Toggle>
+
+                  <Dropdown.Menu className="shadow border-0" style={{ minWidth: "80px" }}>
+                    <Dropdown.Item eventKey="10" className="small">10</Dropdown.Item>
+                    <Dropdown.Item eventKey="50" className="small">50</Dropdown.Item>
+                    <Dropdown.Item eventKey="100" className="small">100</Dropdown.Item>
+                  </Dropdown.Menu>
+              </Dropdown>
+              </div>
+              
+
+              <div className="text-muted small">
+                Menampilkan <strong>{participantsCount}</strong> dari{" "}
+                <strong>{totalData}</strong> data peserta
+              </div>
             </div>
           </Col>
           <Col xs={12} md={6} className="text-md-end">

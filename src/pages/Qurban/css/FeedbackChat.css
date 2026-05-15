@@ -1,0 +1,55 @@
+/* Container utama */
+.chat-container {
+    background-color: #f4f7f6; 
+    /* Perbaikan baris di bawah ini */
+    min-height: 100vh; 
+}
+
+/* Styling Gelembung Chat Utama */
+.chat-bubble {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 18px;
+    border-top-left-radius: 0px; 
+    flex-grow: 1;
+    position: relative;
+    
+    /* EFEK TIMBUL (Soft Shadow) */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+    
+    /* Opsional: Tambahkan border sangat tipis agar lebih tegas */
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* EKOR CHAT (POINTER) */
+.chat-bubble::before {
+    content: "";
+    position: absolute;
+    left: -12px; 
+    top: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 12px 12px 0; 
+    border-color: transparent #ffffff transparent transparent;
+
+    /* EFEK TIMBUL PADA EKOR */
+    /* Kita gunakan drop-shadow karena box-shadow tidak bisa mengikuti bentuk border-segitiga */
+    filter: drop-shadow(-2px 3px 2px rgba(0, 0, 0, 0.05));
+}
+
+/* Tambahan: Efek timbul pada Avatar agar serasi */
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff; /* Pastikan ada base putih agar shadow terlihat */
+    border: 2px solid #ffffff;
+    flex-shrink: 0;
+    
+    /* Shadow untuk Avatar */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

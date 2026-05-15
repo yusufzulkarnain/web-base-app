@@ -36,6 +36,7 @@ const TabelPenerimaQurban = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [locationFilter, setLocationFilter] = useState("Semua");
   const [locations, setLocations] = useState([]);
+  const [limit, setLimit] = useState(10);
 
   const navigate = useNavigate();
 
@@ -58,7 +59,7 @@ const TabelPenerimaQurban = () => {
     fetchLocations();
   }, []);
 
-  const fetchData = async () => {
+  const fetchData = async (limitPage) => {
     setIsLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/api.php`, {
@@ -67,7 +68,7 @@ const TabelPenerimaQurban = () => {
         body: JSON.stringify({
           action: "list_participants",
           page: currentPage,
-          limit: 10,
+          limit: limitPage,
           search: searchTerm,
           status: statusFilter,
           location_id: locationFilter,
@@ -107,7 +108,7 @@ const TabelPenerimaQurban = () => {
   // Trigger fetch saat page/filter berubah
   useEffect(() => {
     const delayDebounce = setTimeout(() => {
-      fetchData();
+      fetchData(limit);
     }, 500);
     return () => clearTimeout(delayDebounce);
     // Ini sudah benar, tapi pastikan saat filter diubah, Page HARUS balik ke 1
@@ -170,7 +171,7 @@ const TabelPenerimaQurban = () => {
 
         // 3. Refresh Data Tabel (Pastikan fungsi ini ada di komponen kamu)
         if (typeof fetchData === "function") {
-          fetchData();
+          fetchData(limit);
         }
       } else {
         setToastErrorMessage(res.message);
@@ -215,6 +216,12 @@ const TabelPenerimaQurban = () => {
     }
   };
 
+  const handleLimitChange = (newLimit) => {
+    setLimit(newLimit);
+    fetchData(newLimit);
+    // setCurrentPage(1); // Reset ke halaman 1 saat limit berubah
+  };
+
   return (
     <div
       style={{
@@ -222,21 +229,22 @@ const TabelPenerimaQurban = () => {
         minHeight: "100vh",
         fontFamily: "'Plus Jakarta Sans', sans-serif",
       }}
+      className="dashboard-container"
     >
       {/* Navbar yang sama */}
       <Navbar
         variant="dark"
-        className="px-4 py-3 justify-content-between shadow"
+        className="px-4 py-3 justify-content-between shadow custom-navbar"
         style={{
-          background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)",
-          borderBottom: "3px solid #c5a059",
+           borderBottom: "4px solid #c5a059",
+          borderBottomLeftRadius: "15px",
+          borderBottomRightRadius: "15px",
+          boxShadow: "0 8px 20px rgba(0,0,0,0.2)", // Shadow lebih tegas
+          zIndex: 1000
         }}
       >
         <Navbar.Brand className="fw-bold">Dashboard Qurban 2026</Navbar.Brand>
         <div className="d-flex align-items-center">
-          <span className="text-white me-3 d-none d-md-inline">
-            Role: <strong>{user?.role || ""}</strong>
-          </span>
           <Button variant="danger" size="sm" onClick={handleLogout}>
             Keluar
           </Button>
@@ -291,6 +299,9 @@ const TabelPenerimaQurban = () => {
           <Nav.Item>
             <Nav.Link href="/penerima">Data Penerima</Nav.Link>
           </Nav.Item>
+          <Nav.Item>
+            <Nav.Link href="/feedback">Feedback</Nav.Link>
+          </Nav.Item>
         </Nav>
 
         <HeaderActionListParticipant
@@ -306,6 +317,8 @@ const TabelPenerimaQurban = () => {
           participantsCount={participants.length} // Jumlah data yang sedang difilter/tampil
           totalData={totalData} // Total record dari server
           handleExportXls={handleExportXls}
+          limit={limit}
+          setLimit={handleLimitChange}
         />
 
         {/* Table Section */}

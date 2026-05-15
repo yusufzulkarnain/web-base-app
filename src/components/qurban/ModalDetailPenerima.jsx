@@ -55,8 +55,8 @@ const ModalDetailPenerima = ({ show, onHide, data, qrValue }) => {
                 level={"H"}
                 imageSettings={{
                   src: "/logoTJ.png",
-                  height: 30,
-                  width: 30,
+                  height: 26,
+                  width: 28,
                   excavate: true,
                 }}
               />

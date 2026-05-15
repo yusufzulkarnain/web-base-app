@@ -164,6 +164,7 @@ const UserActivitySection = ({
                       label={option}
                       name="pelayanan"
                       checked={formData.pelayanan === option}
+                      value={option}
                       onChange={(e) =>
                         setFormData({ ...formData, pelayanan: e.target.value })
                       }
@@ -190,6 +191,7 @@ const UserActivitySection = ({
                         label={option}
                         name="kebersihan"
                         checked={formData.kebersihan === option}
+                        value={option}
                         onChange={(e) =>
                           setFormData({
                             ...formData,

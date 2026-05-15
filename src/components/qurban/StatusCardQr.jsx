@@ -2,6 +2,7 @@ import React from "react";
 import { Badge } from "react-bootstrap";
 import { QRCodeSVG } from "qrcode.react";
 import "../../pages/Qurban/css/DashboardQurban.css";
+import logotj from '../../assets/img/logotj.png'
 
 const StatusCardQr = ({ user, encodedQrValue, hasFeedBack }) => {
   // Jika data user belum load, jangan tampilkan apa-apa
@@ -28,9 +29,9 @@ const StatusCardQr = ({ user, encodedQrValue, hasFeedBack }) => {
               level={"H"}
               includeMargin={false}
               imageSettings={{
-                src: "/logoTJ.png",
-                height: 24,
-                width: 24,
+                src: logotj,
+                height: 30,
+                width: 30,
                 excavate: true,
               }}
             />

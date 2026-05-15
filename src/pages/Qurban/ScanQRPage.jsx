@@ -238,18 +238,16 @@ const ScanQRPage = ({ idLocation, titleParams }) => {
     >
       <Navbar
         variant="dark"
-        className="px-4 py-3 justify-content-between shadow"
+        className="px-4 py-3 justify-content-between shadow custom-navbar"
         style={{
-          background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)",
-          borderBottom: "3px solid #c5a059",
+          borderBottom: "4px solid #c5a059",
+          borderBottomLeftRadius: "15px",
+          borderBottomRightRadius: "15px",
+          boxShadow: "0 8px 20px rgba(0,0,0,0.2)", // Shadow lebih tegas
+          zIndex: 1000
         }}
       >
-        <Navbar.Brand className="fw-bold">DashboardQurban 2026</Navbar.Brand>
-        <div className="d-flex align-items-center">
-          <Button variant="danger" size="sm" onClick={() => console.log("k")}>
-            Keluar
-          </Button>
-        </div>
+        <Navbar.Brand className="fw-bold">TransJakarta Qurban 2026</Navbar.Brand>
       </Navbar>
       <ToastContainer
         position="top-end"
@@ -291,12 +289,6 @@ const ScanQRPage = ({ idLocation, titleParams }) => {
       <Container fluid className="p-0 mt-2">
         <Row className="g-0 justify-content-center">
           {" "}
-          {/* g-0 menghapus gap/margin antar kolom */}
-          {/* 
-       xs={12} membuat full di HP. 
-       Jika di laptop mau tetap full, hapus md={6} lg={4}.
-       Jika mau tetap proporsional di laptop tapi full di HP, biarkan seperti di bawah.
-    */}
           <Col xs={12} lg={8} className="px-3">
             <Dropdown
               className="w-100"

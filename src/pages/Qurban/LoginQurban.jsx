@@ -90,14 +90,20 @@ const LoginQurban = () => {
 
   return (
     <div className="login-container">
+      <div className="lentera lentera-kiri">
+        <img src="/lentera.png" alt="Lentera Kiri" />
+      </div>
+      <div className="lentera lentera-kanan">
+        <img src="/lentera.png" alt="Lentera Kanan" />
+      </div>
       <Container className="d-flex justify-content-center">
         <Card className="login-card">
-          <Card.Header className="card-header-eid">
-            <div className="eid-logo">🌙</div>
+          <Card.Header className="custom-header-card p-0 border-0">
+            {/* <div className="eid-logo">🌙</div>
             <h3 className="fw-bold" style={{ color: "#1b4d3e" }}>
               Selamat Datang
             </h3>
-            <p className="text-muted">Transjakarta E-Qurban 2026</p>
+            <p className="text-muted">Transjakarta E-Qurban 2026</p> */}
           </Card.Header>
 
           <Card.Body className="px-4 pb-4">

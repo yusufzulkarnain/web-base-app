@@ -207,22 +207,23 @@ const DashboardQurban = () => {
         minHeight: "100vh",
         paddingBottom: "40px",
       }}
+      className="dashboard-container"
     >
       {/* Navbar */}
       <Navbar
         // bg="dark"
         variant="dark"
-        className="px-4 py-3 justify-content-between shadow"
+        className="px-4 py-3 justify-content-between shadow custom-navbar"
         style={{
-          background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)",
-          borderBottom: "3px solid #c5a059",
-        }}
+           borderBottom: "4px solid #c5a059",
+          borderBottomLeftRadius: "15px",
+          borderBottomRightRadius: "15px",
+          boxShadow: "0 8px 20px rgba(0,0,0,0.2)", // Shadow lebih tegas
+          zIndex: 1000
+          }}
       >
         <Navbar.Brand className="fw-bold">Dashboard Qurban 2026</Navbar.Brand>
         <div className="d-flex align-items-center">
-          <span className="text-white me-3 d-none d-md-inline">
-            Role: <strong>{user.role}</strong>
-          </span>
           <Button variant="danger" size="sm" onClick={handleLogout}>
             Keluar
           </Button>
@@ -241,11 +242,14 @@ const DashboardQurban = () => {
           <Nav.Item>
             <Nav.Link href="/penerima">Data Penerima</Nav.Link>
           </Nav.Item>
+          <Nav.Item>
+            <Nav.Link href="/feedback">Feedback</Nav.Link>
+          </Nav.Item>
         </Nav>
         <FloatingScanButton />
         {/* Header Welcome */}
         <Card
-          className="border-0 shadow-sm mb-4 mt-4"
+          className="border-0 shadow-sm mb-4 mt-4 animate__animated animate__fadeIn custom-card-dashboard"
           style={{ borderRadius: "15px" }}
         >
           <Card.Body className="p-4 d-flex justify-content-between align-items-center">
@@ -264,7 +268,7 @@ const DashboardQurban = () => {
 
             {/* SISI KANAN: JAM & TANGGAL (Hanya tampil di layar desktop) */}
             <div className="text-end d-none d-md-block">
-              <h5 className="text-muted fw-medium">
+              <h5 className="text-muted fw-medium text-white">
                 {formatDate(currentTime)}
               </h5>
             </div>

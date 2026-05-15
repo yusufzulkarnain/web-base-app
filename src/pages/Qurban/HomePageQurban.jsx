@@ -309,18 +309,23 @@ const HomePageQurban = () => {
   return (
     <div
       style={{
-        backgroundColor: "#f4f7f6",
+        // backgroundColor: "#f4f7f6",
         minHeight: "100vh",
         paddingBottom: "40px",
       }}
+      className="dashboard-container"
     >
       {/* Navbar dengan Tema Idul Adha */}
       <Navbar
         variant="dark"
-        className="px-3 py-3 shadow-sm"
+        className="px-3 py-3 shadow-sm custom-navbar"
         style={{
-          background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)",
-          borderBottom: "3px solid #c5a059",
+        //  background: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)", // Aktifkan jika perlu
+        borderBottom: "4px solid #c5a059",
+        borderBottomLeftRadius: "15px",
+        borderBottomRightRadius: "15px",
+        boxShadow: "0 8px 20px rgba(0,0,0,0.2)", // Shadow lebih tegas
+        zIndex: 1000
         }}
       >
         <Container fluid>
@@ -340,14 +345,14 @@ const HomePageQurban = () => {
           </Button>
         </Container>
       </Navbar>
-
+      <WelcomeCard userName={user?.name} />
       <Container className="mt-4">
         {/* Welcome Card */}
-        <WelcomeCard userName={user?.name} />
+        
         {/* Status Card QR*/}
         <Card
           className="border-0 shadow-sm mb-4 text-center"
-          style={{ borderRadius: "15px" }}
+          style={{ borderRadius: "15px", }}
         >
           <Card.Body className="p-4">
             <div

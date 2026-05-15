@@ -38,18 +38,31 @@ h6,
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Gradien hijau khas Idul Adha */
-  background: linear-gradient(to right, #1b4d3e, #4b6a5a);
   padding: 20px;
+  background: linear-gradient(to right, #1b4d3e, #4b6a5a);
 }
 
 .login-card {
-  border: none;
+  /* border: none; */
   border-radius: 15px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
-  max-width: 450px;
+  overflow: hidden; /* INI WAJIB agar gambar tidak 'bocor' keluar sudut */
+  max-width: 400px;
   width: 100%;
+  background-image: url('../../../assets/img/cardBg.jpg');
+  background-size: cover;
+  background-position: center top 8px;
+  background-repeat: no-repeat;
+  border-width: 2px;
+  border-color: #c5a059;
+}
+
+
+.login-card .card-header,
+.login-card .card-body,
+.login-card .card-footer {
+  background-color: transparent !important;
+  border: none;
 }
 
 .card-header-eid {
@@ -158,4 +171,126 @@ h6,
 
 .modal.show .modal-dialog {
   transform: scale(1);
+}
+
+
+.dashboard-container {
+  background-image: url('../../../assets/img/backgroundLoginLandscape.jpg');
+  background-size: cover;      /* Memastikan gambar menutupi seluruh area */
+  background-position: center; /* Memastikan gambar tetap di tengah saat di-resize */
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    /* 1. Geser posisi agar hewan qurban di bawah tetap terlihat */
+    background-position: center bottom; 
+
+    /* 2. Opsi: Jika gambar terlalu landscape, gunakan tinggi minimum 
+       agar background tetap memiliki ruang untuk tampil */
+    min-height: 100vh;
+
+    /* 3. Menghindari gambar pecah saat keyboard HP muncul */
+    background-attachment: scroll; 
+  }
+}
+
+.custom-navbar {
+  background-image: url('../../../assets/img/backgroundNavbar.jpg');
+  background-size: cover;      /* Memastikan gambar menutupi seluruh area */
+  background-position: center; /* Memastikan gambar tetap di tengah saat di-resize */
+  background-repeat: no-repeat;
+}
+
+.custom-header-card {
+  background-image: url('../../../assets/img/backgroundHeader.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* 1. Tinggi Default untuk Web/Desktop */
+  /* height: 200px;  */
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  transition: height 0.3s ease; /* Opsional: agar transisi halus saat resize browser */
+}
+
+/* 2. Pengaturan untuk Mobile (Layar di bawah 768px) */
+@media (max-width: 768px) {
+  .custom-header-card {
+    /* Gunakan aspect-ratio agar tinggi menyesuaikan lebar layar HP secara otomatis */
+    height: auto;
+    aspect-ratio: 3 / 1;
+    background-size: cover;
+    /* Atau jika ingin tetap pakai tinggi statis yang lebih kecil: */
+    /* height: 150px; */
+  }
+}
+
+
+
+/* --- GAYA UNTUK LENTERA --- */
+
+/* 1. Kontainer Utama Lentera */
+.lentera {
+  position: absolute; /* Posisikan secara absolut */
+  top: 0;             /* Menempel di atas */
+  pointer-events: none; /* Klik tidak akan mengenai lentera */
+  z-index: 10;          /* Tampilkan di depan background */
+  
+  /* Posisikan agar lentera 'menggantung' dari atas */
+  transform-origin: top center; 
+  
+  /* Terapkan animasi mengayun */
+  animation: ayunLentera 4s ease-in-out infinite; 
+}
+
+/* 2. Gaya untuk Gambar Lentera di Dalamnya */
+.lentera img {
+  width: 100%;  /* Gambar mengisi kontainer */
+  height: auto; /* Jaga proporsi */
+}
+
+/* 3. Posisi Spesifik untuk Lentera Kiri dan Kanan (Desktop) */
+.lentera-kiri {
+  left: 5%;    /* Geser sedikit ke kanan dari tepi kiri */
+  width: 100px;  /* Lebar default desktop */
+}
+
+.lentera-kanan {
+  right: 5%;   /* Geser sedikit ke kiri dari tepi kanan */
+  width: 100px; /* Lebar default desktop, buat sedikit berbeda */
+}
+
+
+/* --- ANIMASI MENGAYUN (KEYFRAMES) --- */
+
+@keyframes ayunLentera {
+  0% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(5deg);
+  }
+}
+
+
+/* --- RESPONSIVITAS DI HP (MEDIA QUERIES) --- */
+
+@media (max-width: 768px) {
+  /* Ubah ukuran lentera menjadi lebih kecil di layar HP */
+  .lentera-kiri {
+    width: 50px;  /* Mengecil */
+    left: 10px;    /* Lebih dekat ke tepi di layar sempit */
+  }
+
+  .lentera-kanan {
+    width: 50px;  /* Mengecil */
+    right: 10px;   /* Lebih dekat ke tepi di layar sempit */
+  }
 }

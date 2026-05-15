@@ -121,3 +121,42 @@ h6,
 .dropdown-toggle::after {
   margin-left: auto; /* Memaksa panah dropdown berada di pojok kanan */
 }
+.dashboard-container {
+  /* background-color: 'red'; */
+}
+.card-header-home {
+  background-image: url('../../../assets/img/backgroundHeader.jpg');
+  /* 'cover' memastikan gambar penuh tapi tetap proporsional (tidak peyang) */
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  width: 100%;
+  
+  /* Sesuaikan angka ini dengan rasio asli gambar Anda (Lebar / Tinggi) */
+  /* Jika gambar Anda landscape standar, gunakan 16/9 atau 21/9 */
+  /* aspect-ratio: 21 / 9;  */
+  
+}
+
+
+.custom-card-dashboard{
+  background-image: url('../../../assets/img/backgroundHeader2.png');
+  /* 'cover' memastikan gambar penuh tapi tetap proporsional (tidak peyang) */
+  background-size: contain; 
+  background-position: right;
+  background-repeat: no-repeat;
+
+}
+
+/* Mengubah warna border saat focus */
+.form-check-input:focus {
+  border-color: #1b4d3e;
+  box-shadow: 0 0 0 0.25rem rgba(27, 77, 62, 0.25);
+}
+
+/* Mengubah warna background saat dipilih (checked) */
+.form-check-input:checked {
+  background-color: #1b4d3e;
+  border-color: #1b4d3e;
+}
