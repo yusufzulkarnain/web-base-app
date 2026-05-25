@@ -35,6 +35,9 @@ const ParticipantTable = ({
                   NIK
                 </th>
                 <th className="py-3 border-0 text-uppercase small fw-bold">
+                  Departemen
+                </th>
+                <th className="py-3 border-0 text-uppercase small fw-bold">
                   Status
                 </th>
                 <th className="py-3 border-0 text-uppercase small fw-bold">
@@ -67,6 +70,12 @@ const ParticipantTable = ({
                       style={{ fontSize: "0.9rem" }}
                     >
                       {item.nik}
+                    </td>
+                    <td
+                      className="py-3 text-muted"
+                      style={{ fontSize: "0.9rem" }}
+                    >
+                      {item.departement ?? '-'}
                     </td>
                     <td className="py-3">
                       <Badge

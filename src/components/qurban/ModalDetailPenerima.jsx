@@ -85,6 +85,11 @@ const ModalDetailPenerima = ({ show, onHide, data, qrValue }) => {
                 </span>
               </div>
               <div className="mb-3">
+                <span className="fw-bold text-dark fs-5">
+                  {data.departement ?? '-'}
+                </span>
+              </div>
+              <div className="mb-3">
                 <label className="small text-muted d-block">
                   Tanggal Lahir
                 </label>

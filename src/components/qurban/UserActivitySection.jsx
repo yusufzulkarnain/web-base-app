@@ -31,7 +31,7 @@ const UserActivitySection = ({
             style={{ borderRadius: "15px 15px 0 0" }}
           >
             <span className="fw-bold fs-5" style={{ color: "#1b4d3e" }}>
-              Form Penyerahan QR
+              Form Penitipan Kupon QR
             </span>
             <div
               className="p-3 d-flex align-items-start shadow-sm mt-3"
@@ -60,8 +60,10 @@ const UserActivitySection = ({
                     <strong>amanah/titipan</strong>.
                   </li>
                   <li className="mb-1">
-                    Pastikan NIK penerima <strong>valid</strong> dan belum
-                    terdaftar.
+                    Pastikan NIK <strong>Terdaftar sebagai penerima</strong> dan dalam <strong>Lokasi </strong>Yang Sama
+                  </li>
+                  <li className="mb-1">
+                    NIK penerima hanya mempunyai <strong>Maks 10</strong> titipan.
                   </li>
                   <li style={{ fontWeight: "500" }}>
                     <strong>Perhatian:</strong> QR yang telah diserahkan{" "}
@@ -107,7 +109,7 @@ const UserActivitySection = ({
                     >
                       <span className="me-2">✅</span>
                       <small className="fw-bold" style={{ color: "#166534" }}>
-                        {nikInput} - {suggestion.name}
+                        {nikInput} - {suggestion.name} ({suggestion.departement})
                       </small>
                     </div>
                   ) : nikInput.length >= 3 ? (

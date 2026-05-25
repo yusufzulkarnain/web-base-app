@@ -97,8 +97,9 @@ const ScanQRPage = ({ idLocation, titleParams }) => {
       const base64Regex =
         /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
       if (!base64Regex.test(rawValue)) {
-        // setModalError(true);
-        // setErrorMessage("QR Tidak Valid");
+        // console.log("QR Tidak Valid");
+        setModalError(true);
+        setErrorMessage("QR Tidak Valid");
         throw new Error("QR Tidak Valid");
       }
 
